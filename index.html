@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recordatorios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>Mis Recordatorios</h1>
+            <p class="date" id="currentDate"></p>
+        </header>
+
+        <form class="form" id="reminderForm">
+            <input type="text" id="title" placeholder="Titulo del recordatorio" required>
+            <textarea id="description" placeholder="Descripcion (opcional)" rows="2"></textarea>
+            <div class="form-row">
+                <input type="date" id="date" required>
+                <input type="time" id="time" required>
+            </div>
+            <select id="priority">
+                <option value="low">Prioridad baja</option>
+                <option value="medium" selected>Prioridad media</option>
+                <option value="high">Prioridad alta</option>
+            </select>
+            <button type="submit" class="btn-add">Agregar recordatorio</button>
+        </form>
+
+        <div class="filters">
+            <button class="filter active" data-filter="all">Todos</button>
+            <button class="filter" data-filter="pending">Pendientes</button>
+            <button class="filter" data-filter="completed">Completados</button>
+        </div>
+
+        <div class="reminders" id="remindersList">
+            <p class="empty-state" id="emptyState">No hay recordatorios. Agrega uno nuevo.</p>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <span class="notification-text" id="notificationText"></span>
+        <button class="notification-close" id="notificationClose">&times;</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
